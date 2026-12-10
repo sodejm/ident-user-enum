@@ -1,0 +1,71 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "app:ident-user-enum",
+      "name": "ident-user-enum",
+      "version": "1.0"
+    },
+    "properties": [
+      {
+        "name": "repository:input:sha256:INSTALL",
+        "value": "646b4dd55ecd35345cf79f57faf19c6a6218278045415084cffb6b62b6f5880a"
+      },
+      {
+        "name": "repository:input:sha256:ident-user-enum.pl",
+        "value": "1a42ef8fb793268c05733c159d615b1ee6a1eae6403a1ad3690f5d3f1ddd0c49"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "runtime:perl",
+      "name": "Perl"
+    },
+    {
+      "type": "library",
+      "bom-ref": "perl-module:IO::Socket::INET",
+      "name": "IO::Socket::INET"
+    },
+    {
+      "type": "library",
+      "bom-ref": "perl-module:Net::Ident",
+      "name": "Net::Ident"
+    },
+    {
+      "type": "library",
+      "bom-ref": "perl-module:strict",
+      "name": "strict"
+    },
+    {
+      "type": "library",
+      "bom-ref": "perl-module:warnings",
+      "name": "warnings"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app:ident-user-enum",
+      "dependsOn": [
+        "runtime:perl",
+        "perl-module:IO::Socket::INET",
+        "perl-module:Net::Ident",
+        "perl-module:strict",
+        "perl-module:warnings"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "app:ident-user-enum"
+      ]
+    }
+  ]
+}
